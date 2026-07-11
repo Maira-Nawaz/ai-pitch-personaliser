@@ -92,8 +92,8 @@ st.markdown("""
 </style>
 """, unsafe_allow_html=True)
 
-# ── Webhook URL ────────────────────────────
-N8N_WEBHOOK = "https://codequill.app.n8n.cloud/webhook/pitch-personaliser"
+# ── Webhook URL -- replace with your production URL ────────────────────────────
+N8N_WEBHOOK = "https://YOUR-N8N-INSTANCE.app.n8n.cloud/webhook/pitch-personaliser"
 
 # ── Session state ──────────────────────────────────────────────────────────────
 for key, default in {
@@ -266,7 +266,7 @@ with left:
                 st.session_state.pain     = data.get("pain", "")
                 st.session_state.research = data.get("research_summary", "")
 
-            except Exception:
+            except Exception as e:
                 # Demo fallback
                 st.session_state.pitch = (
                     f"Hi {st.session_state.company} team,\n\n"
@@ -281,7 +281,7 @@ with left:
                     f"{st.session_state.company} is scaling rapidly, making it "
                     f"difficult to qualify and respond to every inbound lead in real time."
                 )
-                st.session_state.research = "Demo mode -- connect n8n webhook for live research."
+                st.session_state.research = f"Demo mode -- error: {str(e)}"
 
             st.session_state.messages.append({
                 "role": "bot",
@@ -292,7 +292,7 @@ with left:
                 ),
             })
             st.session_state.stage = "done"
-        st.rerun()
+            st.rerun()
 
 # ── RIGHT: Output panel ─────────────────────────────────────────────────────────
 with right:
