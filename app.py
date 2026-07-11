@@ -339,15 +339,6 @@ with right:
         with st.expander("📋 Click to copy pitch"):
             st.code(st.session_state.pitch, language=None)
 
-        # Research used
-        if st.session_state.research:
-            st.markdown("<br>", unsafe_allow_html=True)
-            st.markdown(
-                "<p style='font-size:11px;color:#6b7280;margin-bottom:4px'>"
-                "RESEARCH USED TO WRITE THIS PITCH</p>",
-                unsafe_allow_html=True,
-            )
-            st.info(st.session_state.research)
 
     elif st.session_state.stage == "generating":
         st.markdown(
