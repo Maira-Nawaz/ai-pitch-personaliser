@@ -93,7 +93,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # ── Webhook URL ────────────────────────────
-N8N_WEBHOOK = "https://codequill.app.n8n.cloud/webhook-test/pitch-personaliser"
+N8N_WEBHOOK = "https://codequill.app.n8n.cloud/webhook/pitch-personaliser"
 
 # ── Session state ──────────────────────────────────────────────────────────────
 for key, default in {
